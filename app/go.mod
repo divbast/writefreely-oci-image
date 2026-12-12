@@ -87,12 +87,12 @@ require (
 	github.com/writefreely/go-gopher v0.0.0-20260201132918-6d40a5df699c // indirect
 	github.com/writefreely/go-nodeinfo v1.2.0 // indirect
 	github.com/xhit/go-simple-mail/v2 v2.17.0 // indirect
-	github.com/yuin/goldmark/v2 v2.1.16 // indirect
-	golang.org/x/crypto v0.60.0 // indirect
-	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	github.com/yuin/goldmark/v2 v2.1.17 // indirect
+	golang.org/x/crypto v0.61.0 // indirect
+	golang.org/x/mod v0.44.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	h12.io/socks v1.0.3 // indirect
 )
