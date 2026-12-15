@@ -128,9 +128,6 @@ func half(ctx context.Context, url string) error {
 	if err != nil {
 		return err
 	}
-	// A redirect is an answer of its own: following one would let the
-	// app half pass on a page it did not ask for
-	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	resp, err := client.Do(req)
 	if err != nil {
 		return err
@@ -221,4 +218,19 @@ func clip(s string) string {
 		return s
 	}
 	return s[:most] + "…"
+}
+
+// client sends the probe's requests. It has a transport of its own, which
+// keeps no connection open between requests. Go puts the connection of an
+// answer with no body back in its pool of idle connections before it
+// hands that answer over; whoever closes that pool's idle connections
+// then fails a request that was answered. http.DefaultTransport's pool is
+// the whole process's, and httptest.Server.Close closes it. The probe
+// sends two requests, once, to loopback: it has no use for a pool.
+//
+// A redirect is an answer of its own: following one would let the app
+// half pass on a page it did not ask for.
+var client = &http.Client{
+	CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	Transport:     &http.Transport{DisableKeepAlives: true},
 }
