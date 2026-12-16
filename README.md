@@ -457,12 +457,12 @@ Renovate opens here are:
 - A release of divbast/ci arrives as one pull request that moves every
   workflow's pin of it together.
 
-Renovate merges its own pull requests once every check on one has passed,
-majors and fork builds included, while the repository variable
+Renovate adds its pull requests to the merge queue once every check on one
+has passed, majors and fork builds included, while the repository variable
 `WRITEFREELY_AUTOMERGE` is `enabled`. Two kinds first wait for someone to
 approve them on the Dependency Dashboard: a new major version of
 divbast/ci, and a raise of a `go.mod`'s `go` line. Any other value of the
-variable, or none, stops merging from the next run, and Renovate goes on
+variable, or none, stops queueing from the next run, and Renovate goes on
 opening and rebasing pull requests for a person to merge:
 
     gh variable set WRITEFREELY_AUTOMERGE --body disabled
