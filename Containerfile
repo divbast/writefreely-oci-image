@@ -30,7 +30,7 @@ ARG GO_IMAGE=dhi.io/golang:1.27.5-debian13-dev@sha256:2a319072eb913c1dbec68971b4
 # Node's LTS, in the -dev variant, for compiling WriteFreely's LESS and
 # building the editor's bundle. Only the CSS and the bundle leave its
 # stages.
-ARG NODE_IMAGE=dhi.io/node:26.15.1-debian13-dev@sha256:aa699e59d535e9875c123db50d183f4437f2ef547e7f998e6e3f0d14910db8a9
+ARG NODE_IMAGE=dhi.io/node:26.15.1-debian13-dev@sha256:f18d00685700b0c3400b530121ebe0b741f8b0fa0ec91ac609d1d7760ef7612f
 # The runtime: Docker Hardened Images' static, since the binary is static,
 # with nothing in it but CA certificates, time zones and the nonroot user
 # 65532: no shell and no package manager.
