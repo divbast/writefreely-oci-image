@@ -69,7 +69,7 @@ require (
 	github.com/mitchellh/go-wordwrap v1.0.1 // indirect
 	github.com/nu7hatch/gouuid v0.0.0-20131221200532-179d4d0c4d8d // indirect
 	github.com/nxadm/tail v1.4.11 // indirect
-	github.com/petermattis/goid v0.0.0-20261217195242-a75ce129392c // indirect
+	github.com/petermattis/goid v0.0.0-20261221114632-1a8edc42c58b // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/rogpeppe/go-internal v1.16.0 // indirect
 	github.com/sasha-s/go-deadlock v0.3.9 // indirect
@@ -87,7 +87,7 @@ require (
 	github.com/writefreely/go-gopher v0.0.0-20260201132918-6d40a5df699c // indirect
 	github.com/writefreely/go-nodeinfo v1.2.0 // indirect
 	github.com/xhit/go-simple-mail/v2 v2.17.0 // indirect
-	github.com/yuin/goldmark/v2 v2.2.0 // indirect
+	github.com/yuin/goldmark/v2 v2.2.1 // indirect
 	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/mod v0.44.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
