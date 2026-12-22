@@ -37,7 +37,7 @@ const (
 	labMount = "/run/lab"
 	// labProbe is the suite's own probe, which runs the lab and every
 	// check made from inside a container on its network.
-	labProbe = "./test/probe"
+	labProbe = "./probe"
 	// labActor is the lab's ActivityPub actor, and blogBase the blog as
 	// the lab reaches it.
 	labActor = "https://" + labIP + "/users/lab"

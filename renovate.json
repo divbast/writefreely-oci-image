@@ -1,7 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>divbast/renovate-config", "github>divbast/renovate-config:app"],
-  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
+  "description": "ignorePaths replaces the presets' list, since Renovate does not merge the option, so it is that list with test/go.mod added. test/go.mod replaces github.com/divbast/ci with ../.ci, the checkout just setup makes. Renovate's clone has no .ci, so Go cannot load the module there and Renovate leaves it alone. The root go.mod, which holds cmd/divbast-ci-checkout alone, is read, and Renovate moves its go line.",
+  "ignorePaths": ["**/node_modules/**", "**/bower_components/**", "**/vendor/**", "**/examples/**", "**/__tests__/**", "**/__fixtures__/**", "**/.mise/locks/**", "**/.config/mise/locks/**", "test/go.mod"],
+  "postUpdateOptions": ["gomodUpdateImportPaths"],
   "customManagers": [
     {
       "customType": "regex",
@@ -30,11 +32,11 @@
       "enabled": false
     },
     {
-      "description": "The other Go modules' minor, patch and digest updates in one PR; every Go update runs go mod tidy, set above, majors included: Renovate skips tidy on a major unless gomodUpdateImportPaths is set beside it, which also rewrites this module's own imports of a module whose major changes its path. Only app/ has a go.sum for tidy: the root module, whose replace names ./.ci, has none, so Renovate updates no artifacts there. WriteFreely's require moves by hand and its fork in its own PR, and divbast/ci never through gomod; the go line is no module, and keeps the preset's Dashboard approval. Majors arrive one by one, and automerge.",
+      "description": "The other Go modules' minor, patch and digest updates in one PR; every Go update runs go mod tidy, set by the org preset, majors included: Renovate skips tidy on a major unless gomodUpdateImportPaths is set, as above, which also rewrites this module's own imports of a module whose major changes its path. Only app/ has a go.sum for tidy: the root module requires nothing, and Renovate reads no test/go.mod. WriteFreely's require moves by hand and its fork in its own PR; the go line is no module, and keeps the preset's Dashboard approval. Majors arrive one by one, and automerge.",
       "matchManagers": ["gomod"],
       "matchDepTypes": ["require", "indirect"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
-      "matchDepNames": ["!github.com/writefreely/writefreely", "!github.com/divbast/ci"],
+      "matchDepNames": ["!github.com/writefreely/writefreely"],
       "groupName": "Go modules"
     },
     {
@@ -76,6 +78,17 @@
       "labels": ["writefreely"],
       "commitMessagePrefix": "writefreely:",
       "automerge": true
+    },
+    {
+      "description": "The test module builds on divbast/ci's harness from .ci, so a new release of ci can need modules of its own there, or newer ones. The pull request that moves ci's pins runs go run ./cmd/divbast-ci-checkout, which puts divbast/ci at its pinned commit into .ci, then go -C test mod tidy, which brings test/go.mod and test/go.sum up to it. ci's Renovate allows both.",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["divbast/ci"],
+      "postUpgradeTasks": {
+        "commands": ["go run ./cmd/divbast-ci-checkout", "go -C test mod tidy"],
+        "fileFilters": ["test/go.mod", "test/go.sum"],
+        "executionMode": "branch",
+        "installTools": { "golang": {} }
+      }
     }
   ]
 }

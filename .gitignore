@@ -5,5 +5,7 @@
 .ci/
 .agents/
 .superpowers/
+# The binary go build ./... writes where it matches one command alone
+/divbast-ci-checkout
 # The binary go build writes into app/, from there or a one-package ./...
 /app/divbast-writefreely
