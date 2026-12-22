@@ -186,7 +186,7 @@ naming what to change.
   the bootstrap connects and reads the database's state itself first, and
   words those failures before upstream's code runs
 
-## Two Go modules
+## Three Go modules
 
 - **`app/`** is divbast's binary: `github.com/divbast/writefreely-oci-image/app`,
   requiring WriteFreely at v0.17.3, the release the fork's version builds
@@ -197,9 +197,15 @@ naming what to change.
   `WRITEFREELY_FORK_VERSION` in one PR, tidied, and the build fails unless
   they match. Its packages are `cmd/divbast-writefreely` and
   `internal/{conf,wfapp,keys,dbstate,bootstrap,health}`
-- **The root module** holds the acceptance suite and requires
-  `github.com/divbast/ci` through `replace … => ./.ci`, as every caller of
-  ci does
+- **`test/go.mod`** holds the acceptance suite and its probe, and
+  replaces divbast/ci with `../.ci`. `renovate.json` lists it in
+  `ignorePaths` (the presets' list restated), and after each move of ci's
+  pin runs `go run ./cmd/divbast-ci-checkout` then `go -C test mod tidy`
+- **The root module** holds `cmd/divbast-ci-checkout`, ci's file byte for
+  byte, BSD-2-Clause header included, and **never imports divbast/ci**, so
+  Renovate, whose clone has no `.ci`, can move its `go` line.
+  `test/go.mod`'s `go` line does not follow it. Code that imports ci goes
+  under `test/`
 - divbast's Go imports the standard library and WriteFreely's packages.
   Anything else carries its justification in `app/go.mod`: go-ini,
   gorilla/mux, promptui and go-isatty do
@@ -231,8 +237,8 @@ naming what to change.
 - `just acceptance` — the acceptance suite against the image `just build`
   wrote, under `ENGINE`, through `divbast-testcount`, which fails a run
   unless a test passed and none failed or skipped.
-  `ENGINE=docker IMAGE=localhost/writefreely:dev mise exec -- go test
-  -run TestServes ./test/acceptance/` runs one test
+  `ENGINE=docker IMAGE=localhost/writefreely:dev mise exec -- go -C test
+  test -run TestServes ./acceptance/` runs one test
 - `just test` — build, then the acceptance suite
 - `just app-go` — ci's Go gates and tests in `app/`, from the recipes in
   `.ci`
