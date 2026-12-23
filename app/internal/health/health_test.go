@@ -271,21 +271,8 @@ func TestProbeGopherHalf(t *testing.T) {
 	}
 	// Nothing listening is a failed half too
 	var stderr bytes.Buffer
-	if code := health.Probe(t.Context(), answering(t, http.StatusOK), answering(t, http.StatusOK), closedAddr(t), &stderr); code != 1 || !strings.HasPrefix(stderr.String(), "gopher: ") {
+	// Port 1 is never handed out as a free port, so a connection to it is refused
+	if code := health.Probe(t.Context(), answering(t, http.StatusOK), answering(t, http.StatusOK), "127.0.0.1:1", &stderr); code != 1 || !strings.HasPrefix(stderr.String(), "gopher: ") {
 		t.Errorf("Probe with nothing on the Gopher port = %d, %q; want 1 and a gopher: line", code, stderr.String())
 	}
-}
-
-// closedAddr is an address nothing listens on: a listener's, closed.
-func closedAddr(t *testing.T) string {
-	t.Helper()
-	ln, err := (&net.ListenConfig{}).Listen(t.Context(), "tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	addr := ln.Addr().String()
-	if err := ln.Close(); err != nil {
-		t.Fatal(err)
-	}
-	return addr
 }
