@@ -26,11 +26,11 @@ ARG WRITEFREELY_FORK_VERSION=0.17.3-divbast.28
 # the gcc and static glibc WriteFreely's CGO SQLite links against. Only the
 # binary and the fork's trees, the editor's source among them, leave its
 # stage.
-ARG GO_IMAGE=dhi.io/golang:1.27.5-debian13-dev@sha256:749cdb355631e632ae7b5eb1fb884a61351a6eec43528bfd742858c9cda1535d
+ARG GO_IMAGE=dhi.io/golang:1.27.5-debian13-dev@sha256:6b1a8d6430a6e702d88c6f5b14a4a075e42238424c9deed02e7ac349614f2761
 # Node's LTS, in the -dev variant, for compiling WriteFreely's LESS and
 # building the editor's bundle. Only the CSS and the bundle leave its
 # stages.
-ARG NODE_IMAGE=dhi.io/node:26.15.1-debian13-dev@sha256:b2b24f1faa173a7f075eadeba8fb3e5f8e819e092ffbb0cdbbdbe33821259940
+ARG NODE_IMAGE=dhi.io/node:26.15.1-debian13-dev@sha256:df8c53bb65402dd4cc4ce3f9e24e764353aa8c6382bca4f5ed1c68dde9e1282b
 # The runtime: Docker Hardened Images' static, since the binary is static,
 # with nothing in it but CA certificates, time zones and the nonroot user
 # 65532: no shell and no package manager.
